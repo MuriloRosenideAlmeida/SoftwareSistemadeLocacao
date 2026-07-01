@@ -1014,8 +1014,8 @@ namespace RentManager
             decimal total = CalcularTotalPedido();
 
             decimal totalPago = _db.Pagamentos
-                .Where(p => p.PedidoId == _pedidoId.Value)
-                .Sum(p => (decimal?)p.Valor) ?? 0;
+            .Where(p => p.PedidoId == _pedidoId.Value && p.Pago)
+            .Sum(p => (decimal?)p.Valor) ?? 0;
 
             decimal saldo = total - totalPago;
 
@@ -1833,6 +1833,31 @@ namespace RentManager
                 db.SaveChanges();
                 _quantidadesOriginais = pedido.Produtos
                 .ToDictionary(pp => pp.ProdutoId, pp => pp.Quantidade);
+                AtualizarTotais(); // garante que designTextBoxSaldoPedido reflita só pagamentos com Pago=true
+
+                if (decimal.TryParse(designTextBoxSaldoPedido.Text, out decimal saldoEdicao))
+                {
+                    var saldoExistente = db.SaldoPedidos.FirstOrDefault(s => s.PedidoId == pedido.ID);
+
+                    if (saldoEdicao > 0)
+                    {
+                        if (saldoExistente != null)
+                            saldoExistente.Saldo = saldoEdicao;
+                        else
+                            db.SaldoPedidos.Add(new SaldoPedido
+                            {
+                                PedidoId = pedido.ID,
+                                ClienteId = pedido.ClienteId,
+                                Saldo = saldoEdicao
+                            });
+                    }
+                    else if (saldoExistente != null)
+                    {
+                        db.SaldoPedidos.Remove(saldoExistente);
+                    }
+
+                    db.SaveChanges();
+                }
 
                 MessageBox.Show("Pedido salvo com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 CarregarSaldoDoCliente();
