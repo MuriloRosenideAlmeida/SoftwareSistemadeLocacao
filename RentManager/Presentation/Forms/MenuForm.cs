@@ -13,7 +13,7 @@ namespace RentManager.Presentation.Forms
         private Form formularioFilhoAtual;
         private bool _backupRealizado = false;
 
-        private const string ChaveCliente = "ESTRUTURA_FESTA_001";
+        private const string ChaveCliente = "CLIENTE_JOAO_001";
         // ↑ Troque pelo identificador único deste cliente
         //   Ex: "CLIENTE_JOAO_001", "CLIENTE_MARIA_002"
         //   Cada instalador entregue a um cliente diferente terá uma chave diferente
@@ -137,6 +137,11 @@ namespace RentManager.Presentation.Forms
             BotaoAtivado(sender, CoresRGB.cor7);   // escolha a cor que preferir
             AbrirFormFilho(ServiceLocator.Provider.GetRequiredService<FiltroRecibosForm>());
         }
+        private void bntRelatorio_Click(object sender, EventArgs e)
+        {
+            BotaoAtivado(sender, CoresRGB.cor7); // escolha a cor
+            AbrirFormFilho(ServiceLocator.Provider.GetRequiredService<RelatorioForm>());
+        }
 
         private void bntLogo_Click(object sender, EventArgs e)
         {
@@ -259,3 +264,4 @@ namespace RentManager.Presentation.Forms
         }
     }
 }
+
