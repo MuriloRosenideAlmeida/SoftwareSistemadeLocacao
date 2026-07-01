@@ -61,7 +61,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Clientes");
+                    b.ToTable("Clientes", (string)null);
 
                     b.HasDiscriminator<string>("Discriminador").HasValue("Cliente");
 
@@ -90,7 +90,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("ClienteID");
 
-                    b.ToTable("Contatos");
+                    b.ToTable("Contatos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.Pagamento", b =>
@@ -121,7 +121,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("PedidoId");
 
-                    b.ToTable("Pagamentos");
+                    b.ToTable("Pagamentos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.Pedido", b =>
@@ -170,7 +170,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("ClienteId");
 
-                    b.ToTable("Pedidos");
+                    b.ToTable("Pedidos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.PerdaProduto", b =>
@@ -199,7 +199,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("ProdutoId");
 
-                    b.ToTable("PerdaProdutos");
+                    b.ToTable("PerdaProdutos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.Produto", b =>
@@ -246,7 +246,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasKey("ID");
 
-                    b.ToTable("Produtos");
+                    b.ToTable("Produtos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.ProdutoComponente", b =>
@@ -273,7 +273,7 @@ namespace RentManager.Migrations.Migrations
                     b.HasIndex("ProdutoPaiId", "ProdutoFilhoId")
                         .IsUnique();
 
-                    b.ToTable("ProdutosComponentes");
+                    b.ToTable("ProdutosComponentes", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.ProdutoPedido", b =>
@@ -294,7 +294,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("ProdutoId");
 
-                    b.ToTable("ProdutosPedidos");
+                    b.ToTable("ProdutosPedidos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.ReciboGerado", b =>
@@ -388,7 +388,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("ReciboGerados");
+                    b.ToTable("ReciboGerados", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.SaldoEstoqueData", b =>
@@ -412,7 +412,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("ProdutoId");
 
-                    b.ToTable("SaldosPorData");
+                    b.ToTable("SaldosPorData", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.SaldoPedido", b =>
@@ -438,7 +438,7 @@ namespace RentManager.Migrations.Migrations
 
                     b.HasIndex("PedidoId");
 
-                    b.ToTable("SaldoPedidos");
+                    b.ToTable("SaldoPedidos", (string)null);
                 });
 
             modelBuilder.Entity("RentManager.Data.Entities.ClientePF", b =>
