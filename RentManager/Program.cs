@@ -9,7 +9,7 @@ namespace RentManager
 {
     internal static class Program
     {
-        private const string ChaveCliente = "CLIENTE_JOAO_001";
+        private const string ChaveCliente = "ESTRUTURA_FESTA_001";
 
         [STAThread]
         static void Main()
@@ -49,6 +49,7 @@ namespace RentManager
             services.AddTransient<FiltroProdutoForm>();
             services.AddTransient<QuebraProdutoForm>();
             services.AddTransient<FiltroRecibosForm>();
+            services.AddTransient<RelatorioForm>();
 
             ServiceLocator.Provider = services.BuildServiceProvider();
 
