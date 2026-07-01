@@ -13,10 +13,7 @@ public abstract class Cliente
     public string? Estado { get; set; }
     public string? Complemento { get; set; }
     public DateTime DataCadastro { get; set; } = DateTime.Today;
-<<<<<<< HEAD
 
-=======
->>>>>>> 2a222e3 (Correção dos bugs de data de cadastro de clientes)
     public abstract string ObterDocumento();
 
 
