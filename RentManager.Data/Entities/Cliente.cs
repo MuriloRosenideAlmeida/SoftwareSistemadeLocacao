@@ -12,7 +12,7 @@ public abstract class Cliente
     public string? Cidade { get; set; }
     public string? Estado { get; set; }
     public string? Complemento { get; set; }
-
+    public DateTime DataCadastro { get; set; } = DateTime.Today;
     public abstract string ObterDocumento();
 
 
