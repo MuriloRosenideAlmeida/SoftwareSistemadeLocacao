@@ -42,6 +42,9 @@ namespace RentManager.Migrations.Migrations
                     b.Property<string>("Complemento")
                         .HasColumnType("longtext");
 
+                    b.Property<DateTime>("DataCadastro")
+                        .HasColumnType("datetime(6)");
+
                     b.Property<string>("Discriminador")
                         .IsRequired()
                         .HasMaxLength(13)
