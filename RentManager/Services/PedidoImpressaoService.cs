@@ -128,7 +128,7 @@ namespace RentManager.Services
                         .Text("Data do Pedido").FontSize(10);
 
                     col.Item().AlignCenter()
-                        .Text(pedido.DataPedido.ToString("dd/MM/yyyy"))
+                        .Text(DateTime.Now.ToString("dd/MM/yyyy"))
                         .FontSize(11).Bold(); // Aumentado
                 });
             });
