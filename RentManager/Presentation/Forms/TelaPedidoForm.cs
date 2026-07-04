@@ -37,7 +37,7 @@ namespace RentManager
             this.Shown += TelaPedido_Shown;
             dataGridViewProdutosLocacao.EditMode = DataGridViewEditMode.EditOnEnter;
             dataGridViewProdutosLocacao.StandardTab = false;
-
+            dataGridViewPagamentos.EditMode = DataGridViewEditMode.EditOnEnter;
         }
 
         public TelaPedidoForm(RentManagerDataBase db, int pedidoId) : this(db)

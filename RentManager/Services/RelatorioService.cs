@@ -1,6 +1,7 @@
-﻿using RentManager.AppServices.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using RentManager.AppServices.DTOs;
 using RentManager.Data;
-using Microsoft.EntityFrameworkCore;
+using RentManager.Data.Entities;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -197,22 +198,29 @@ namespace RentManager.Services
         private void CarregarTopClientes(RelatorioDados dados, DateTime inicio, DateTime fim)
         {
             var topClientes = _db.Pedidos
-                .Include(p => p.Cliente)
-                .Where(p => p.DataPedido >= inicio
-                         && p.DataPedido <= fim
-                         && p.Status != "CANCELADO")
-                .GroupBy(p => new { p.ClienteId, p.Cliente.Nome })
-                .Select(g => new TopClienteDTO
-                {
-                    Nome = g.Key.Nome ?? "—",
-                    NumeroPedidos = g.Count(),
-                    ValorTotalGasto = _db.Pagamentos
-                        .Where(pg => pg.Pago && g.Select(p => p.ID).Contains(pg.PedidoId))
-                        .Sum(pg => (decimal?)pg.Valor) ?? 0
-                })
-                .OrderByDescending(x => x.NumeroPedidos)
-                .Take(20)
-                .ToList();
+        .Include(p => p.Cliente)
+        .Where(p => p.DataPedido >= inicio
+                 && p.DataPedido <= fim
+                 && p.Status != "CANCELADO")
+        .GroupBy(p => new
+        {
+            p.ClienteId,
+            Nome = p.Cliente is ClientePJ
+                ? ((ClientePJ)p.Cliente).RazaoSocial
+                : p.Cliente.Nome
+        })
+        .Select(g => new TopClienteDTO
+        {
+            Nome = g.Key.Nome ?? "—",
+            NumeroPedidos = g.Count(),
+            ValorTotalGasto = _db.Pagamentos
+                .Where(pg => pg.Pago && g.Select(p => p.ID).Contains(pg.PedidoId))
+                .Sum(pg => (decimal?)pg.Valor) ?? 0
+        })
+        .OrderByDescending(x => x.NumeroPedidos)
+        .Take(20)
+        .ToList();
+
 
             dados.TopClientes = topClientes;
         }
