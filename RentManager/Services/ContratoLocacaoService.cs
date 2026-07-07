@@ -64,7 +64,7 @@ namespace RentManager.Services
                                 {
                                     row.RelativeItem().AlignCenter().Column(end =>
                                     {
-                                        end.Item().AlignCenter().Text(DadosEmpresa.RazaoSocial).FontSize(12).Bold();
+                                        end.Item().AlignCenter().Text(DadosEmpresa.NomeFantasia).FontSize(12).Bold();
                                         end.Item().PaddingTop(10).AlignCenter().Text($"{DadosEmpresa.Rua}, {DadosEmpresa.Numero} - {DadosEmpresa.Bairro}").FontSize(9);
                                         end.Item().AlignCenter().Text($"{DadosEmpresa.CEP} - {DadosEmpresa.Cidade} - {DadosEmpresa.UF}").FontSize(9);
                                         end.Item().AlignCenter().Text($"Fone: {DadosEmpresa.Telefone}").FontSize(9);

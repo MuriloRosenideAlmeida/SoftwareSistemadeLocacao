@@ -96,7 +96,7 @@ namespace RentManager.Services
                 // Dados da empresa (LETRAS MAIORES)
                 row.RelativeItem().PaddingLeft(10).Column(col =>
                 {
-                    col.Item().Text(DadosEmpresa.RazaoSocial)
+                    col.Item().Text(DadosEmpresa.NomeFantasia)
                         .FontSize(12).Bold();
                     col.Item().PaddingTop(3).Text($"{DadosEmpresa.Rua}, {DadosEmpresa.Numero} - {DadosEmpresa.Bairro}")
                         .FontSize(11);

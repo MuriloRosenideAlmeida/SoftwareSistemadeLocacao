@@ -9,18 +9,18 @@ namespace RentManager.Utils
 {
     public static class DadosEmpresa
     {
-        public const string RazaoSocial = "Byte Code Systems LTDA ME";
-        public const string NomeCurto = "Byte Code Systems LTDA ME";
-        public const string NomeFantasia = "Byte Code Systems";
-        public const string CNPJ = "61.602.036/0001-30";
-        public const string Rua = "Rua Ibitinga";
-        public const string Numero = "1979";
-        public const string Bairro = "Parque Novo Mundo";
-        public const string CEP = "13467-530";
+        public const string RazaoSocial = "Denis Panaro 22125501899";
+        public const string NomeCurto = "Denis Panaro";
+        public const string NomeFantasia = "Panaro Locações de Materiais para Festas";
+        public const string CNPJ = "34.311.413/0001-09";
+        public const string Rua = "Rua Uruguai";
+        public const string Numero = "687";
+        public const string Bairro = "Jardim Cechino";
+        public const string CEP = "13465-680";
         public const string Cidade = "Americana";
         public const string UF = "SP";
-        public const string EmpresaEmail = "systems.bytecode@gmail.com";
-        public const string Telefone = "(19) 95327-7551";
-        public const string WhatsApp = "(19) 95327-7551";
+        public const string EmpresaEmail = "Panarolocacao@hotmail.com";
+        public const string Telefone = "(19) 99170-7566";
+        public const string WhatsApp = "(19) 99170-7566";
     }
 }
