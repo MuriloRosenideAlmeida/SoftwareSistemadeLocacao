@@ -84,6 +84,9 @@
     <None Update="Resources\LogoSemFundoPretoCortado.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Update="Resources\LogoTucura.jpeg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
     <None Update="Resources\logo_cortado.jpg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
