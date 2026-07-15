@@ -143,7 +143,7 @@ namespace RentManager.Services
 
                         // DATA
                         col.Item().PaddingBottom(15).AlignCenter()
-                            .Text($"Nova Odessa, aos {dataExtenso}")
+                            .Text($"{DadosEmpresa.Cidade}, aos {dataExtenso}")
                             .FontSize(9);
 
                         // ASSINATURAS
