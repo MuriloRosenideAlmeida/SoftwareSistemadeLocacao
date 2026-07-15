@@ -9,7 +9,7 @@ namespace RentManager
 {
     internal static class Program
     {
-        private const string ChaveCliente = "CLIENTE_JOAO_001";
+        private const string ChaveCliente = "PANARO_LOCACOES_004";
 
         [STAThread]
         static void Main()

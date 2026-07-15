@@ -18,7 +18,7 @@ namespace RentManager.Services
         private static readonly string CAMINHO_LOGO = Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory,
             "Resources",
-            "LogoSemfundoBrancoRedimencionado.png"
+            "LogoPanaro.jpeg"
         );
 
         public static void GerarPDF(DadosPedidoImpressao pedido, string caminhoArquivo)
@@ -143,7 +143,7 @@ namespace RentManager.Services
 
                         // DATA
                         col.Item().PaddingBottom(15).AlignCenter()
-                            .Text($"Nova Odessa, aos {dataExtenso}")
+                            .Text($"Americana, aos {dataExtenso}")
                             .FontSize(9);
 
                         // ASSINATURAS

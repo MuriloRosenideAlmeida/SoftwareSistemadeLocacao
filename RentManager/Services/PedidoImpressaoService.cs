@@ -20,7 +20,7 @@ namespace RentManager.Services
         private static readonly string CAMINHO_LOGO = Path.Combine(
             AppDomain.CurrentDomain.BaseDirectory,
             "Resources",
-            "LogoSemfundoBrancoRedimencionado.png"
+            "LogoPanaro.jpeg"
 );
         public static void Inicializar()
         {
@@ -462,7 +462,7 @@ namespace RentManager.Services
 
                 col.Item().PaddingTop(3).Row(row =>
                 {
-                    row.RelativeItem().Text("Acréscimo..:").FontSize(9);
+                    row.RelativeItem().Text("Entrega e Retira..:").FontSize(9);
                     row.ConstantItem(60).AlignRight().Text(pedido.Acrescimo.ToString("C2")).FontSize(9);
                 });
 
