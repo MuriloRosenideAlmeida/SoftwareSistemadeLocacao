@@ -158,9 +158,9 @@ namespace RentManager.Services
                         colEsq.Item().PaddingTop(3).Text(txt =>
                         {
                             txt.Span("Endereço: ").FontSize(10);
-                            txt.Span(pedido.EnderecoRua ?? "").FontSize(10).Bold();
+                            txt.Span(pedido.EnderecoRua ?? "").FontSize(10);
                             txt.Span("   Número: ").FontSize(10);
-                            txt.Span(pedido.EnderecoNumero?.ToString() ?? "").FontSize(10).Bold();
+                            txt.Span(pedido.EnderecoNumero?.ToString() ?? "").FontSize(10);
                             txt.Span("  Bairro: ").FontSize(10);
                             // Bairro e Complemento
                             txt.Span($"{pedido.Bairro ?? ""} {pedido.Complemento ?? ""}".Trim()).FontSize(10);
