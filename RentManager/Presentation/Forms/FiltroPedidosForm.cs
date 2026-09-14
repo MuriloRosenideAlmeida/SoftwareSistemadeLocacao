@@ -1,8 +1,10 @@
-﻿using RentManager.AppServices.DTOs;
+﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
+using RentManager.AppServices.DTOs;
 using RentManager.Data;
+using RentManager.Data.Entities;
 using RentManager.Presentation.Forms;
 using RentManager.Utils;
-using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -12,7 +14,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using RentManager.Data.Entities;
 
 namespace RentManager
 {
@@ -23,6 +24,7 @@ namespace RentManager
         {
             InitializeComponent();
             ConfigurarEstiloDataGrid();
+            ConfigurarColunasPrevia();
             dataGridViewPedidos.RowPostPaint += dataGridViewPedidos_RowPostPaint;
             _db = db;
         }
@@ -34,8 +36,34 @@ namespace RentManager
             SistemaUpperCase.AplicarMaiusculo(this);
             designTextBoxID.Focus();
         }
-         private void designButtonBuscar_Click(object sender, EventArgs e)
-         {
+        private void designButtonBuscar_Click(object sender, EventArgs e)
+        {
+            if (!string.IsNullOrWhiteSpace(designTextBoxNomeCliente.Text))
+            {
+                string filtroNome = designTextBoxNomeCliente.Text.Trim();
+
+                var pedidosPorCliente = _db.Pedidos
+                    .Where(p =>
+                        (p.Cliente.Nome != null && p.Cliente.Nome.StartsWith(filtroNome)) ||
+                        (p.Cliente is ClientePJ && ((ClientePJ)p.Cliente).RazaoSocial.StartsWith(filtroNome)))
+                    .OrderByDescending(p => p.DataPedido)
+                    .Select(p => new PedidoFiltroDTO
+                    {
+                        ID = p.ID,
+                        DataPedido = p.DataPedido,
+                        Cliente = p.Cliente.Nome != null
+                            ? p.Cliente.Nome
+                            : (p.Cliente is ClientePJ ? ((ClientePJ)p.Cliente).RazaoSocial : ""),
+                        DataEntrega = p.DataEntrega,
+                        DataRetirada = p.DataRetirada
+                    })
+                    .ToList();
+
+                dataGridViewPedidos.AutoGenerateColumns = false;
+                dataGridViewPedidos.DataSource = pedidosPorCliente;
+                return;
+            }
+
             if (!string.IsNullOrWhiteSpace(designTextBoxID.Text))
             {
                 if (int.TryParse(designTextBoxID.Text, out int idProcurado))
@@ -87,8 +115,8 @@ namespace RentManager
             dataGridViewPedidos.AutoGenerateColumns = false;
             dataGridViewPedidos.DataSource = pedidos;
 
-         }
-  
+        }
+
 
         private void ConfigurarEstiloDataGrid()
         {
@@ -181,6 +209,65 @@ namespace RentManager
                 ascending ? SortOrder.Ascending : SortOrder.Descending;
         }
 
-       
+        private void ConfigurarColunasPrevia()
+        {
+            dataGridViewPre_visualizacao.AutoGenerateColumns = false;
+            dataGridViewPre_visualizacao.AllowUserToAddRows = false;
+            dataGridViewPre_visualizacao.AllowUserToDeleteRows = false;
+            dataGridViewPre_visualizacao.ReadOnly = true;
+            dataGridViewPre_visualizacao.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+            dataGridViewPre_visualizacao.MultiSelect = false;
+            dataGridViewPre_visualizacao.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+
+
+            dataGridViewPre_visualizacao.Columns.Clear();
+
+            dataGridViewPre_visualizacao.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Produto",
+                HeaderText = "Produto",
+                DataPropertyName = "Produto",
+                FillWeight = 75
+            });
+
+            dataGridViewPre_visualizacao.Columns.Add(new DataGridViewTextBoxColumn
+            {
+                Name = "Quantidade",
+                HeaderText = "Quantidade",
+                DataPropertyName = "Quantidade",
+                FillWeight = 25
+            });
+        }
+
+        private void dataGridViewPedidos_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            var row = dataGridViewPedidos.Rows[e.RowIndex];
+            if (row.Cells["ID"].Value == null)
+            {
+                dataGridViewPre_visualizacao.DataSource = null;
+                return;
+            }
+
+            int pedidoId = Convert.ToInt32(row.Cells["ID"].Value);
+            CarregarPreviaItens(pedidoId);
+        }
+
+        private void CarregarPreviaItens(int pedidoId)
+        {
+            var itens = _db.ProdutosPedidos
+                .Include(pp => pp.Produto)
+                .Where(pp => pp.PedidoId == pedidoId)
+                .Select(pp => new
+                {
+                    Produto = (pp.Produto.Nome + " " + pp.Produto.Material + " " +
+                               pp.Produto.Modelo + " " + pp.Produto.Especificacao).Trim(),
+                    Quantidade = pp.Quantidade
+                })
+                .ToList();
+
+            dataGridViewPre_visualizacao.DataSource = itens;
+        }
     }
 }
