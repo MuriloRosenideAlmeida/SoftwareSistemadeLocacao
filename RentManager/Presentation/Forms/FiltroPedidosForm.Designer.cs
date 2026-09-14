@@ -39,15 +39,19 @@
             DataEntrega = new DataGridViewTextBoxColumn();
             DataRetirada = new DataGridViewTextBoxColumn();
             labelID = new Label();
-            designTextBoxID = new Design.DesignTextBox();
-            designButtonBuscar = new Design.DesignButton();
+            designTextBoxID = new RentManager.Design.DesignTextBox();
+            designButtonBuscar = new RentManager.Design.DesignButton();
+            designTextBoxNomeCliente = new RentManager.Design.DesignTextBox();
+            dataGridViewPre_visualizacao = new DataGridView();
+            labelPre_visualizacao = new Label();
             ((System.ComponentModel.ISupportInitialize)dataGridViewPedidos).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewPre_visualizacao).BeginInit();
             SuspendLayout();
             // 
             // label1
             // 
             label1.AutoSize = true;
-            label1.Location = new Point(244, 65);
+            label1.Location = new Point(238, 73);
             label1.Name = "label1";
             label1.Size = new Size(65, 15);
             label1.TabIndex = 0;
@@ -56,7 +60,7 @@
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(456, 65);
+            label2.Location = new Point(450, 73);
             label2.Name = "label2";
             label2.Size = new Size(59, 15);
             label2.TabIndex = 1;
@@ -65,7 +69,7 @@
             // dateTimePickerInicial
             // 
             dateTimePickerInicial.Format = DateTimePickerFormat.Short;
-            dateTimePickerInicial.Location = new Point(235, 83);
+            dateTimePickerInicial.Location = new Point(229, 91);
             dateTimePickerInicial.Name = "dateTimePickerInicial";
             dateTimePickerInicial.Size = new Size(96, 23);
             dateTimePickerInicial.TabIndex = 2;
@@ -74,7 +78,7 @@
             // dateTimePickerFinal
             // 
             dateTimePickerFinal.Format = DateTimePickerFormat.Short;
-            dateTimePickerFinal.Location = new Point(444, 83);
+            dateTimePickerFinal.Location = new Point(438, 91);
             dateTimePickerFinal.Name = "dateTimePickerFinal";
             dateTimePickerFinal.Size = new Size(97, 23);
             dateTimePickerFinal.TabIndex = 3;
@@ -84,10 +88,11 @@
             dataGridViewPedidos.BackgroundColor = SystemColors.Control;
             dataGridViewPedidos.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridViewPedidos.Columns.AddRange(new DataGridViewColumn[] { ID, Cliente, DataPedido, DataEntrega, DataRetirada });
-            dataGridViewPedidos.Location = new Point(40, 145);
+            dataGridViewPedidos.Location = new Point(34, 196);
             dataGridViewPedidos.Name = "dataGridViewPedidos";
-            dataGridViewPedidos.Size = new Size(709, 293);
+            dataGridViewPedidos.Size = new Size(709, 332);
             dataGridViewPedidos.TabIndex = 5;
+            dataGridViewPedidos.CellClick += dataGridViewPedidos_CellClick;
             dataGridViewPedidos.CellDoubleClick += dataGridViewPedidos_CellDoubleClick;
             dataGridViewPedidos.ColumnHeaderMouseClick += dataGridViewPedidos_ColumnHeaderMouseClick;
             // 
@@ -129,7 +134,7 @@
             // labelID
             // 
             labelID.AutoSize = true;
-            labelID.Location = new Point(64, 62);
+            labelID.Location = new Point(58, 70);
             labelID.Name = "labelID";
             labelID.Size = new Size(46, 15);
             labelID.TabIndex = 7;
@@ -144,14 +149,16 @@
             designTextBoxID.BorderSize = 1;
             designTextBoxID.CharacterCasing = CharacterCasing.Normal;
             designTextBoxID.Font = new Font("Segoe UI", 9.5F);
+            designTextBoxID.ForceUpperCase = false;
             designTextBoxID.ForeColor = SystemColors.WindowText;
-            designTextBoxID.Location = new Point(44, 78);
+            designTextBoxID.Location = new Point(38, 86);
             designTextBoxID.Multiline = false;
             designTextBoxID.Name = "designTextBoxID";
             designTextBoxID.Padding = new Padding(10, 7, 10, 7);
             designTextBoxID.PasswordChar = false;
             designTextBoxID.PlaceholderColor = Color.DarkGray;
             designTextBoxID.PlaceholderText = "Codigo";
+            designTextBoxID.ReadOnly = false;
             designTextBoxID.SelectionLength = 0;
             designTextBoxID.SelectionStart = 0;
             designTextBoxID.Size = new Size(100, 32);
@@ -168,7 +175,7 @@
             designButtonBuscar.FlatAppearance.BorderSize = 0;
             designButtonBuscar.FlatStyle = FlatStyle.Flat;
             designButtonBuscar.ForeColor = Color.White;
-            designButtonBuscar.Location = new Point(632, 79);
+            designButtonBuscar.Location = new Point(626, 87);
             designButtonBuscar.Name = "designButtonBuscar";
             designButtonBuscar.Size = new Size(118, 38);
             designButtonBuscar.TabIndex = 9;
@@ -177,11 +184,58 @@
             designButtonBuscar.UseVisualStyleBackColor = false;
             designButtonBuscar.Click += designButtonBuscar_Click;
             // 
+            // designTextBoxNomeCliente
+            // 
+            designTextBoxNomeCliente.BackColor = SystemColors.Window;
+            designTextBoxNomeCliente.BorderColor = Color.MediumSlateBlue;
+            designTextBoxNomeCliente.BorderFocusColor = Color.HotPink;
+            designTextBoxNomeCliente.BorderRadius = 15;
+            designTextBoxNomeCliente.BorderSize = 1;
+            designTextBoxNomeCliente.CharacterCasing = CharacterCasing.Normal;
+            designTextBoxNomeCliente.Font = new Font("Segoe UI", 9.5F);
+            designTextBoxNomeCliente.ForceUpperCase = false;
+            designTextBoxNomeCliente.ForeColor = SystemColors.WindowText;
+            designTextBoxNomeCliente.Location = new Point(38, 135);
+            designTextBoxNomeCliente.Multiline = false;
+            designTextBoxNomeCliente.Name = "designTextBoxNomeCliente";
+            designTextBoxNomeCliente.Padding = new Padding(10, 7, 10, 7);
+            designTextBoxNomeCliente.PasswordChar = false;
+            designTextBoxNomeCliente.PlaceholderColor = Color.DarkGray;
+            designTextBoxNomeCliente.PlaceholderText = "Nome do Cliente";
+            designTextBoxNomeCliente.ReadOnly = false;
+            designTextBoxNomeCliente.SelectionLength = 0;
+            designTextBoxNomeCliente.SelectionStart = 0;
+            designTextBoxNomeCliente.Size = new Size(497, 32);
+            designTextBoxNomeCliente.TabIndex = 10;
+            designTextBoxNomeCliente.UnderlinedStyle = false;
+            // 
+            // dataGridViewPre_visualizacao
+            // 
+            dataGridViewPre_visualizacao.BackgroundColor = SystemColors.Control;
+            dataGridViewPre_visualizacao.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewPre_visualizacao.Location = new Point(776, 91);
+            dataGridViewPre_visualizacao.Name = "dataGridViewPre_visualizacao";
+            dataGridViewPre_visualizacao.RowHeadersVisible = false;
+            dataGridViewPre_visualizacao.Size = new Size(348, 437);
+            dataGridViewPre_visualizacao.TabIndex = 11;
+            // 
+            // labelPre_visualizacao
+            // 
+            labelPre_visualizacao.AutoSize = true;
+            labelPre_visualizacao.Location = new Point(776, 70);
+            labelPre_visualizacao.Name = "labelPre_visualizacao";
+            labelPre_visualizacao.Size = new Size(91, 15);
+            labelPre_visualizacao.TabIndex = 12;
+            labelPre_visualizacao.Text = "Pré Visualização";
+            // 
             // FiltroPedidosForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(961, 492);
+            ClientSize = new Size(1154, 550);
+            Controls.Add(labelPre_visualizacao);
+            Controls.Add(dataGridViewPre_visualizacao);
+            Controls.Add(designTextBoxNomeCliente);
             Controls.Add(designButtonBuscar);
             Controls.Add(designTextBoxID);
             Controls.Add(labelID);
@@ -194,6 +248,7 @@
             Text = "Filtro de Pedidos";
             Load += FiltroPedidos_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridViewPedidos).EndInit();
+            ((System.ComponentModel.ISupportInitialize)dataGridViewPre_visualizacao).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -213,5 +268,8 @@
         private Label labelID;
         private Design.DesignTextBox designTextBoxID;
         private Design.DesignButton designButtonBuscar;
+        private Design.DesignTextBox designTextBoxNomeCliente;
+        private DataGridView dataGridViewPre_visualizacao;
+        private Label labelPre_visualizacao;
     }
 }
