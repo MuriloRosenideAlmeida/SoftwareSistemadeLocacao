@@ -491,6 +491,9 @@ namespace RentManager
             if (buscaForm.ShowDialog() == DialogResult.OK)
             {
                 var produto = buscaForm.ProdutoSelecionado;
+                if (VerificarProdutoDuplicado(produto.ProdutoId, linha))
+                    return;
+
                 var row = dataGridViewProdutosLocacao.Rows[linha];
 
                 // Junta as características em uma descrição única
@@ -625,6 +628,18 @@ namespace RentManager
                 dataGridViewProdutosLocacao.Rows[rowIndex].Cells["ProdutoID"].Value = "";
                 return;
             }
+            if (VerificarProdutoDuplicado(produtoDTO.ProdutoId, rowIndex))
+            {
+                var linhaDuplicada = dataGridViewProdutosLocacao.Rows[rowIndex];
+                linhaDuplicada.Cells["ProdutoID"].Value = null;
+                linhaDuplicada.Cells["Produto"].Value = null;
+                linhaDuplicada.Cells["Estoque"].Value = null;
+                linhaDuplicada.Cells["ValorUnitario"].Value = null;
+                linhaDuplicada.Cells["ValorReposicao"].Value = null;
+                linhaDuplicada.Cells["Quantidade"].Value = null;
+                linhaDuplicada.Cells["ValorTotal"].Value = null;
+                return;
+            }
 
             // Monta a descrição
             string descricaoCompleta = $"{produtoDTO.Nome} {produtoDTO.Material} {produtoDTO.Modelo} {produtoDTO.Especificacao}".Trim();
@@ -640,15 +655,6 @@ namespace RentManager
             row.Cells["Estoque"].Value = estoqueDisponivel;
             row.Cells["ValorUnitario"].Value = produtoDTO.ValorUnitario;
             row.Cells["ValorReposicao"].Value = produtoDTO.ValorReposicao;
-
-            //Verificação de duplicação de Produtos pelo ID
-            if (VerificarProdutoDuplicado(produtoDTO.ProdutoId, rowIndex))
-            {
-                // Se quiser, limpa a célula duplicada para evitar repetição
-                row.Cells["ProdutoID"].Value = null;
-                row.Cells["Produto"].Value = null;
-                return;
-            }
 
         }
 
@@ -1620,6 +1626,22 @@ namespace RentManager
         //Logica do botão para finalizar um pedido
         private void designButtonFinalizarPedido_Click(object sender, EventArgs e)
         {
+            if (!ValidarProdutosDuplicados()) return;
+
+            try
+            {
+                SalvarPedido();
+            }
+            catch (Exception ex)
+            {
+                DescartarAlteracoesPendentes();
+                MessageBox.Show($"Erro ao salvar o pedido:\n{ex.Message}\n\n{ex.InnerException?.Message}",
+                    "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SalvarPedido()
+        {
             if (string.IsNullOrWhiteSpace(textBoxIDCliente.Text))
             {
                 MessageBox.Show("Selecione um cliente antes de finalizar o pedido.", "Cliente obrigatório", MessageBoxButtons.OK, MessageBoxIcon.Warning);
@@ -2020,6 +2042,7 @@ namespace RentManager
                 AtualizarTotais();
 
             }
+
         }
 
         private void designButtonQuebra_Click(object sender, EventArgs e)
@@ -2275,6 +2298,46 @@ namespace RentManager
             else
                 ContratoLocacaoService.VisualizarPDF(dados);
 
+        }
+        private bool ValidarProdutosDuplicados()
+        {
+            var duplicados = dataGridViewProdutosLocacao.Rows
+                .Cast<DataGridViewRow>()
+                .Where(r => !r.IsNewRow
+                         && int.TryParse(r.Cells["ProdutoID"].Value?.ToString(), out int id) && id > 0)
+                .GroupBy(r => Convert.ToInt32(r.Cells["ProdutoID"].Value))
+                .Where(g => g.Count() > 1)
+                .ToList();
+
+            if (!duplicados.Any()) return true;
+
+            var nomes = string.Join("\n", duplicados.Select(g =>
+                $"• {g.First().Cells["Produto"].Value} (linhas {string.Join(", ", g.Select(r => r.Index + 1))})"));
+
+            MessageBox.Show(
+                "Existem produtos repetidos no pedido:\n\n" + nomes +
+                "\n\nSome as quantidades em uma única linha e remova as outras.",
+                "Produto duplicado", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+            return false;
+        }
+        private void DescartarAlteracoesPendentes()
+        {
+            foreach (var entry in _db.ChangeTracker.Entries().ToList())
+            {
+                switch (entry.State)
+                {
+                    case EntityState.Added:
+                        entry.State = EntityState.Detached;
+                        break;
+                    case EntityState.Modified:
+                        entry.CurrentValues.SetValues(entry.OriginalValues);
+                        entry.State = EntityState.Unchanged;
+                        break;
+                    case EntityState.Deleted:
+                        entry.State = EntityState.Unchanged;
+                        break;
+                }
+            }
         }
     }
 }
