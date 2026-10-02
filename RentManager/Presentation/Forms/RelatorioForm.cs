@@ -308,7 +308,7 @@ namespace RentManager.Presentation.Forms
                 IsValueShownAsLabel = true,
                 LabelFormat = "#0.0\\%",
                 Font = new Font("Arial", 7f),
-                LegendText = "#VALX"   // mostra o nome (X) na legenda
+                LegendText = "#AXISLABEL"   // mostra o rótulo (AxisLabel) na legenda
             };
             chartProdutosPizza.Series.Add(serieProd);
             this.Controls.Add(chartProdutosPizza);
@@ -347,7 +347,7 @@ namespace RentManager.Presentation.Forms
                 IsValueShownAsLabel = true,
                 LabelFormat = "#0.0\\%",
                 Font = new Font("Arial", 8f),
-                LegendText = "#VALX"   // mostra o nome (X) na legenda
+                LegendText = "#AXISLABEL"   // mostra o rótulo (AxisLabel) na legenda
             };
             chartPagamentosPizza.Series.Add(seriePag);
             this.Controls.Add(chartPagamentosPizza);
@@ -899,7 +899,10 @@ namespace RentManager.Presentation.Forms
                 double pct = Math.Round(p.PedidosDistintos / totalRecorrencia * 100, 1);
                 // Nome encurtado para caber na legenda
                 int idx = serieProd.Points.AddXY(p.Nome, pct);
+                // garante que o rótulo usado na legenda seja o nome do produto
+                serieProd.Points[idx].AxisLabel = p.Nome;
                 serieProd.Points[idx].Label = $"{pct:0.0}%";
+
             }
 
             // ── Pizza pagamentos ──────────────────────────────────────────────
@@ -909,6 +912,8 @@ namespace RentManager.Presentation.Forms
             foreach (var t in _dadosAtuais.TiposPagamento)
             {
                 int idx = seriePag.Points.AddXY(t.Forma, t.Porcentagem);
+                // garante que o rótulo usado na legenda seja a forma de pagamento
+                seriePag.Points[idx].AxisLabel = t.Forma;
                 seriePag.Points[idx].Label = $"{t.Porcentagem:0.0}%";
             }
         }
